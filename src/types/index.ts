@@ -1,12 +1,22 @@
 // Shared TypeScript domain models (Service, CaseStudy, BlogPost, PricingTier, Testimonial, Enquiry)
 
+export interface ServiceFaq {
+  question: string;
+  answer: string;
+}
+
 export interface Service {
   slug: string;
   title: string;
+  tagline: string;
   summary: string;
   icon: "code" | "palette" | "smartphone" | "shopping-bag" | "cloud" | "sparkles";
+  timeline: string;
   features: string[];
-  deliverables?: string[];
+  deliverables: string[];
+  idealFor: string[];
+  techStack: string[];
+  faqs: ServiceFaq[];
 }
 
 export interface CaseStudy {

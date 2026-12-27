@@ -1,25 +1,8 @@
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  Cloud,
-  Code2,
-  Palette,
-  ShoppingBag,
-  Smartphone,
-  Sparkles,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Button, Card, Container, SectionHeading } from "@/components/ui";
 import { services } from "@/data/services";
-import type { Service } from "@/types";
-
-const iconMap: Record<Service["icon"], React.ComponentType<{ className?: string }>> = {
-  code: Code2,
-  palette: Palette,
-  smartphone: Smartphone,
-  "shopping-bag": ShoppingBag,
-  cloud: Cloud,
-  sparkles: Sparkles,
-};
+import { serviceIconMap } from "@/lib/service-icons";
 
 /** 6-card services overview grid linking to individual service detail pages. */
 export function ServicesGrid() {
@@ -39,7 +22,7 @@ export function ServicesGrid() {
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => {
-            const Icon = iconMap[service.icon];
+            const Icon = serviceIconMap[service.icon];
             return (
               <Card key={service.slug} hover className="flex flex-col justify-between">
                 <div>
