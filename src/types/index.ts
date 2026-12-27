@@ -1,0 +1,55 @@
+// Shared TypeScript domain models (Service, CaseStudy, BlogPost, PricingTier, Testimonial, Enquiry)
+
+export interface Service {
+  slug: string;
+  title: string;
+  summary: string;
+  icon: "code" | "palette" | "smartphone" | "shopping-bag" | "cloud" | "sparkles";
+  features: string[];
+  deliverables?: string[];
+}
+
+export interface CaseStudy {
+  slug: string;
+  title: string;
+  client: string;
+  category: string;
+  summary: string;
+  metric: string;
+  tags: string[];
+  featured?: boolean;
+}
+
+export interface Testimonial {
+  id: string;
+  quote: string;
+  author: string;
+  role: string;
+  company: string;
+}
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  excerpt: string;
+  publishedAt: string;
+  author: string;
+}
+
+export interface PricingTier {
+  id: string;
+  name: string;
+  price: string;
+  description: string;
+  features: string[];
+  highlighted?: boolean;
+}
+
+export interface EnquiryPayload {
+  name: string;
+  email: string;
+  company?: string;
+  service?: string;
+  budget?: string;
+  message: string;
+}
