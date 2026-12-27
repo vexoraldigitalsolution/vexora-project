@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+
+if (process.env.NODE_ENV === "development") {
+  initOpenNextCloudflareForDev();
+}
 
 const nextConfig: NextConfig = {
-  // Cloudflare Pages / static-friendly default; update in Phase 11 if using OpenNext SSR
   images: {
     unoptimized: true,
   },
