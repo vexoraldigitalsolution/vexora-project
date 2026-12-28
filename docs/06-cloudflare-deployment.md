@@ -1,28 +1,27 @@
 # Cloudflare Deployment Guide (Phase 11)
 
-Vexora is structured to deploy cleanly to **Cloudflare**.
+Vexora is configured for **Cloudflare Workers** using `@opennextjs/cloudflare` and `wrangler`.
 
-## Deployment Options
+## Active Configuration
 
-1. **Cloudflare Workers / OpenNext (`@opennextjs/cloudflare`):**
-   - Recommended when using Next.js SSR, Route Handlers (`/api/contact`), and dynamic routes.
-   - Build & preview with `wrangler` and deploy via GitHub Actions or Cloudflare dashboard.
-2. **Cloudflare Pages (Static Export):**
-   - If `output: "export"` is used in `next.config.ts`, `/api/contact` must be handled by a Cloudflare Pages Function (`functions/api/contact.ts`) or external Laravel endpoint.
+- **Config:** `wrangler.jsonc` (`name: "vexora-project"`, `main: ".open-next/worker.js"`, `assets: ".open-next/assets"`)
+- **Adapter:** `open-next.config.ts` (`@opennextjs/cloudflare`)
+- **Build Command:** `npx opennextjs-cloudflare build` *(or `npm run cf:build`)*
+- **Deploy Command:** `npx wrangler deploy` *(or `npm run cf:deploy`)*
 
 ## Required Environment Variables (Cloudflare Dashboard)
 
-Set these in Cloudflare Project Settings → Environment Variables (Production & Preview):
+Set these in **Workers & Pages → vexora-project → Settings → Variables and Secrets**:
 
-- `NEXT_PUBLIC_SITE_URL` — e.g. `https://vexora.com`
+- `NEXT_PUBLIC_SITE_URL` — Production URL (e.g. `https://vexora-project.<subdomain>.workers.dev` or custom domain)
 - `NEXT_PUBLIC_SITE_NAME` — `Vexora`
 - `CONTACT_RECIPIENT_EMAIL` — Destination inbox for enquiries
-- `RESEND_API_KEY` — Email provider API key (if sending from Next.js/Worker)
-- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` & `TURNSTILE_SECRET_KEY` — Cloudflare Turnstile bot protection
-- `LARAVEL_API_BASE_URL` & `LARAVEL_API_TOKEN` — Added in Phase 12
+- `RESEND_API_KEY` — Email provider API key (optional)
+- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` & `TURNSTILE_SECRET_KEY` — Cloudflare Turnstile bot protection (optional)
+- `LARAVEL_API_BASE_URL` & `LARAVEL_API_TOKEN` — Added when connecting Phase 12 Laravel Backend
 
 ## Pre-Deployment Verification
 
-1. Run `npm run typecheck && npm run lint && npm run build`.
-2. Verify `.env.example` matches all variables configured in Cloudflare.
-3. Test live `/sitemap.xml`, `/robots.txt`, and `/api/contact` after deployment.
+1. Run `npm test && npm run typecheck && npm run lint`.
+2. Run `npm run cf:build` to verify `.open-next/worker.js` builds cleanly.
+3. Verify live `/sitemap.xml`, `/robots.txt`, `/services`, `/portfolio`, `/blog`, and `POST /api/contact` after deployment.
