@@ -1,5 +1,5 @@
-import { siteConfig } from "@/data/site";
-import type { BlogPost, Service } from "@/types";
+import { siteConfig } from "../data/site.ts";
+import type { BlogPost, Service } from "../types/index.ts";
 
 export function getSiteUrl(): string {
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
