@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Layers } from "lucide-react
 import { CtaBanner } from "@/components/sections";
 import { Badge, Button, Card, Container } from "@/components/ui";
 import { getServiceBySlug, services } from "@/data/services";
+import { buildServiceJsonLd } from "@/lib/seo";
 import { serviceIconMap } from "@/lib/service-icons";
 
 export function generateStaticParams() {
@@ -46,6 +47,12 @@ export default async function ServiceDetailPage({
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(buildServiceJsonLd(service)),
+        }}
+      />
       <section className="border-b border-border bg-surface py-16 sm:py-24">
         <Container>
           <Link

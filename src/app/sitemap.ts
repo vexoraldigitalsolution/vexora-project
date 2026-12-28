@@ -1,15 +1,48 @@
 import type { MetadataRoute } from "next";
+import { blogPosts } from "@/data/blog";
+import { caseStudies } from "@/data/portfolio";
+import { services } from "@/data/services";
+import { getSiteUrl } from "@/lib/seo";
 
-// Phase 9: Dynamic Sitemap
+// Phase 9: Complete Dynamic Sitemap covering static and SSG routes
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  const baseUrl = getSiteUrl();
+  const now = new Date();
+
+  const staticRoutes = [
+    "",
+    "/services",
+    "/portfolio",
+    "/about",
+    "/pricing",
+    "/blog",
+    "/contact",
+    "/legal/privacy-policy",
+    "/legal/terms-of-service",
+  ].map((path) => ({
+    url: `${baseUrl}${path}`,
+    lastModified: now,
+  }));
+
+  const serviceRoutes = services.map((service) => ({
+    url: `${baseUrl}/services/${service.slug}`,
+    lastModified: now,
+  }));
+
+  const portfolioRoutes = caseStudies.map((project) => ({
+    url: `${baseUrl}/portfolio/${project.slug}`,
+    lastModified: now,
+  }));
+
+  const blogRoutes = blogPosts.map((post) => ({
+    url: `${baseUrl}/blog/${post.slug}`,
+    lastModified: new Date(post.publishedAt),
+  }));
+
   return [
-    { url: baseUrl, lastModified: new Date() },
-    { url: `${baseUrl}/services`, lastModified: new Date() },
-    { url: `${baseUrl}/portfolio`, lastModified: new Date() },
-    { url: `${baseUrl}/about`, lastModified: new Date() },
-    { url: `${baseUrl}/pricing`, lastModified: new Date() },
-    { url: `${baseUrl}/blog`, lastModified: new Date() },
-    { url: `${baseUrl}/contact`, lastModified: new Date() },
+    ...staticRoutes,
+    ...serviceRoutes,
+    ...portfolioRoutes,
+    ...blogRoutes,
   ];
 }

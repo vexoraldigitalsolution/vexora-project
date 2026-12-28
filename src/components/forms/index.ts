@@ -1,2 +1,1 @@
-// Phase 8: Form Components (ContactForm)
-export {};
+export { ContactForm } from "./ContactForm";
